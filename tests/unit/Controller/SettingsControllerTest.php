@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace OCA\TwoFactorOath\Tests\Unit\Controller;
 
-use InvalidArgumentException;
 use OCA\TwoFactorOath\Constants;
 use OCA\TwoFactorOath\Controller\SettingsController;
 use OCA\TwoFactorOath\Service\IOtpService;
@@ -79,8 +78,27 @@ final class SettingsControllerTest extends TestCase {
 	public function testEnableRejectsAnInvalidState(): void {
 		$this->policyService->method('isManaged')->willReturn(false);
 
-		$this->expectException(InvalidArgumentException::class);
-		$this->controller->enable(99);
+		$response = $this->controller->enable(99);
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+	}
+
+	public function testEnableWithoutStateRemovesNothing(): void {
+		$this->policyService->method('isManaged')->willReturn(false);
+		$this->otpService->expects($this->never())->method('disable');
+
+		$response = $this->controller->enable();
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+	}
+
+	public function testEnableWithoutCodeIsABadRequest(): void {
+		$this->policyService->method('isManaged')->willReturn(false);
+		$this->otpService->expects($this->never())->method('enable');
+
+		$response = $this->controller->enable(Constants::STATE_ENABLED);
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
 	}
 
 	public function testConfigReturnsNullWithoutAToken(): void {
