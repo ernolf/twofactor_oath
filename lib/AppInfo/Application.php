@@ -42,12 +42,6 @@ final class Application extends App implements IBootstrap {
 
 	#[Override]
 	public function register(IRegistrationContext $context): void {
-		// Third-party dependencies (otphp, …) are vendored via composer.
-		$autoload = __DIR__ . '/../../vendor/autoload.php';
-		if (is_file($autoload)) {
-			require_once $autoload;
-		}
-
 		// OtpService depends on the IOtpSecretMapper abstraction (mockable in tests).
 		$context->registerServiceAlias(IOtpSecretMapper::class, OtpSecretMapper::class);
 		$context->registerServiceAlias(IOtpService::class, OtpService::class);
