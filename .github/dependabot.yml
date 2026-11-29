@@ -12,11 +12,11 @@ updates:
   # locally modified and then stops updating them. Do NOT re-add it.
   # See ncmake's doc/WORKFLOWS.md.
 
-  # PHP: runtime dependency plus the bamarni vendor-bin dev tools
+  # PHP: the runtime dependency. vendor-bin/ stays out: its lock files are
+  # not committed, so Dependabot finds no current version of a dev tool, and
+  # such an update fails the whole group, the runtime dependency with it.
   - package-ecosystem: composer
-    directories:
-      - "/"
-      - "/vendor-bin/*"
+    directory: "/"
     schedule:
       interval: weekly
     commit-message:
@@ -34,9 +34,7 @@ updates:
 
   - package-ecosystem: composer
     target-branch: stable0.5
-    directories:
-      - "/"
-      - "/vendor-bin/*"
+    directory: "/"
     schedule:
       interval: weekly
     commit-message:
