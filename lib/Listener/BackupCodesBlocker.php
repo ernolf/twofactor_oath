@@ -13,7 +13,7 @@ use OCA\TwoFactorOath\Service\IBackupCodesGuard;
 use OCP\Authentication\TwoFactorAuth\TwoFactorProviderForUserRegistered;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
-use OCP\User\Events\PostLoginEvent;
+use OCP\User\Events\UserLoggedInEvent;
 use Override;
 
 /**
@@ -21,11 +21,11 @@ use Override;
  *  - a second factor is registered for a user: either the backup codes just
  *    generated, or another factor, after which twofactor_backupcodes schedules
  *    its reminder to generate codes;
- *  - a password login, which dispatches PostLoginEvent before the second-factor
+ *  - a password login, which dispatches UserLoggedInEvent before the second-factor
  *    challenge, so codes that predate the rule or a group change are revoked
  *    before they can be entered. Token logins skip the challenge and are ignored.
  *
- * @template-implements IEventListener<TwoFactorProviderForUserRegistered|PostLoginEvent>
+ * @template-implements IEventListener<TwoFactorProviderForUserRegistered|UserLoggedInEvent>
  */
 final class BackupCodesBlocker implements IEventListener {
 	/**
@@ -46,7 +46,7 @@ final class BackupCodesBlocker implements IEventListener {
 			return;
 		}
 
-		if ($event instanceof PostLoginEvent && !$event->isTokenLogin()) {
+		if ($event instanceof UserLoggedInEvent && !$event->isTokenLogin()) {
 			$this->guard->enforce($event->getUser());
 		}
 	}

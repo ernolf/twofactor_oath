@@ -29,8 +29,8 @@ use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\Authentication\TwoFactorAuth\IProvider;
 use OCP\Authentication\TwoFactorAuth\TwoFactorProviderForUserRegistered;
-use OCP\User\Events\PostLoginEvent;
 use OCP\User\Events\UserDeletedEvent;
+use OCP\User\Events\UserLoggedInEvent;
 use Override;
 
 final class Application extends App implements IBootstrap {
@@ -58,7 +58,7 @@ final class Application extends App implements IBootstrap {
 
 		// Managed users may be barred from backup codes (see BackupCodesGuard).
 		$context->registerEventListener(TwoFactorProviderForUserRegistered::class, BackupCodesBlocker::class, BackupCodesBlocker::PRIORITY);
-		$context->registerEventListener(PostLoginEvent::class, BackupCodesBlocker::class, BackupCodesBlocker::PRIORITY);
+		$context->registerEventListener(UserLoggedInEvent::class, BackupCodesBlocker::class, BackupCodesBlocker::PRIORITY);
 		$context->registerMiddleware(BackupCodesMiddleware::class, true);
 	}
 
