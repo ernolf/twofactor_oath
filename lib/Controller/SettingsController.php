@@ -56,7 +56,7 @@ class SettingsController extends ALoginSetupController {
 	#[PasswordConfirmationRequired]
 	#[BruteForceProtection('otp_enable')]
 	public function enable(
-		int $state,
+		?int $state = null,
 		?string $code = null,
 		?int $type = null,
 		?int $algorithm = null,
@@ -67,6 +67,11 @@ class SettingsController extends ALoginSetupController {
 		?int $epoch = null,
 		?string $suite = null,
 	): JSONResponse {
+		// A missing state must not reach the switch: its loose comparison would
+		// match null against STATE_DISABLED and remove the secret.
+		if ($state === null) {
+			return new JSONResponse(['message' => 'state is missing'], Http::STATUS_BAD_REQUEST);
+		}
 		$user = $this->getUser();
 		if ($this->policyService->isManaged($user)) {
 			return new JSONResponse(['message' => 'OTP is managed by an administrator'], Http::STATUS_FORBIDDEN);
@@ -111,7 +116,7 @@ class SettingsController extends ALoginSetupController {
 				]);
 			case Constants::STATE_ENABLED:
 				if ($code === null) {
-					throw new InvalidArgumentException('code is missing');
+					return new JSONResponse(['message' => 'code is missing'], Http::STATUS_BAD_REQUEST);
 				}
 				$entity = $this->otpService->findByUserId($uid);
 				if ($entity !== null && $entity->isOcra()) {
@@ -134,7 +139,7 @@ class SettingsController extends ALoginSetupController {
 				}
 				return $response;
 			default:
-				throw new InvalidArgumentException('Invalid OTP state');
+				return new JSONResponse(['message' => 'Invalid OTP state'], Http::STATUS_BAD_REQUEST);
 		}
 	}
 
