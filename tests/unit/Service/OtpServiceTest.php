@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\TwoFactorOath\Tests\Unit\Service;
 
+use DateTimeImmutable;
 use InvalidArgumentException;
 use OCA\TwoFactorOath\Constants;
 use OCA\TwoFactorOath\Db\IOtpSecretMapper;
@@ -16,6 +17,7 @@ use OCA\TwoFactorOath\Db\OtpSecret;
 use OCA\TwoFactorOath\Service\Ocra;
 use OCA\TwoFactorOath\Service\OtpService;
 use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IAppConfig;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -34,10 +36,14 @@ final class OtpServiceTest extends TestCase {
 	/** Base32 of the RFC 4226/6287 test key "12345678901234567890" (20 bytes). */
 	private const RFC_SECRET_B32 = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
 
+	/** A fixed point in time, so codes and time slices do not depend on the clock of the run. */
+	private const NOW = 1111111109;
+
 	private IOtpSecretMapper&MockObject $mapper;
 	private IAppConfig&MockObject $appConfig;
 	private IURLGenerator&MockObject $urlGenerator;
 	private ICrypto&MockObject $crypto;
+	private ITimeFactory&MockObject $timeFactory;
 	private OtpService $service;
 
 	protected function setUp(): void {
@@ -48,6 +54,9 @@ final class OtpServiceTest extends TestCase {
 		// Identity crypto: the stored secret is the plaintext Base32 itself.
 		$this->crypto->method('encrypt')->willReturnArgument(0);
 		$this->crypto->method('decrypt')->willReturnArgument(0);
+		$this->timeFactory = $this->createMock(ITimeFactory::class);
+		$this->timeFactory->method('getTime')->willReturn(self::NOW);
+		$this->timeFactory->method('now')->willReturn(new DateTimeImmutable('@' . self::NOW));
 
 		$this->service = new OtpService(
 			$this->mapper,
@@ -55,6 +64,7 @@ final class OtpServiceTest extends TestCase {
 			$this->urlGenerator,
 			$this->crypto,
 			new Ocra(),
+			$this->timeFactory,
 		);
 	}
 
@@ -204,6 +214,7 @@ final class OtpServiceTest extends TestCase {
 		$this->assertSame(Constants::DEFAULT_DIGITS, $entity->getDigits());
 		$this->assertSame(Constants::STATE_CREATED, $entity->getState());
 		$this->assertNull($entity->getSuite());
+		$this->assertSame(self::NOW, $entity->getCreatedAt());
 		// Identity-encrypted: the stored secret is a clean Base32 string.
 		$this->assertMatchesRegularExpression('/^[A-Z2-7]+$/', $entity->getSecret());
 	}
@@ -274,7 +285,7 @@ final class OtpServiceTest extends TestCase {
 	}
 
 	public function testVerifyTotpRejectsReplayOfSameSlice(): void {
-		$slice = intdiv(time(), 30);
+		$slice = intdiv(self::NOW, 30);
 		$entity = $this->entity(Constants::TYPE_TOTP, self::RFC_SECRET_B32, ['lastUsed' => $slice]);
 		$code = $this->totp(self::RFC_SECRET_B32)->now();
 		$this->mapper->expects($this->never())->method('update');
@@ -521,7 +532,7 @@ final class OtpServiceTest extends TestCase {
 	}
 
 	private function totp(string $base32): TOTP {
-		$otp = TOTP::createFromSecret($base32);
+		$otp = TOTP::createFromSecret($base32, $this->timeFactory);
 		$otp->setPeriod(30);
 		$otp->setEpoch(0);
 		$otp->setDigits(6);
