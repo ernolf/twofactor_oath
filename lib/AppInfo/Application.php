@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\TwoFactorOath\AppInfo;
 
+use OCA\TwoFactorOath\ConfigLexicon;
 use OCA\TwoFactorOath\Db\IOtpSecretMapper;
 use OCA\TwoFactorOath\Db\OtpSecretMapper;
 use OCA\TwoFactorOath\Listener\BackupCodesBlocker;
@@ -49,6 +50,8 @@ final class Application extends App implements IBootstrap {
 		$context->registerServiceAlias(ITotpImporter::class, TotpImporter::class);
 		$context->registerServiceAlias(IBackupCodesGuard::class, BackupCodesGuard::class);
 		$context->registerServiceAlias(IProvider::class, OtpProvider::class);
+
+		$context->registerConfigLexicon(ConfigLexicon::class);
 
 		// The 2FA provider is registered declaratively via appinfo/info.xml
 		// (<two-factor-providers>); no programmatic registration is needed here.
