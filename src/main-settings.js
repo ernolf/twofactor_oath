@@ -12,6 +12,7 @@ import logger from './logger.js'
 import { useOtpStore } from './store.js'
 
 import '@nextcloud/password-confirmation/style.css'
+import './settings.css'
 
 const pinia = createPinia()
 const app = createApp(PersonalOtpSettings)
