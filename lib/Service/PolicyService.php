@@ -82,7 +82,7 @@ final class PolicyService implements IPolicyService {
 		}
 
 		if (count($excluded) > 0) {
-			foreach ($this->userManager->search('') as $user) {
+			foreach ($this->userManager->searchDisplayName('') as $user) {
 				if ($this->isManaged($user)) {
 					$users[$user->getUID()] = $user;
 				}

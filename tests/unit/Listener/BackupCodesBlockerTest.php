@@ -15,7 +15,7 @@ use OCP\Authentication\TwoFactorAuth\IProvider;
 use OCP\Authentication\TwoFactorAuth\TwoFactorProviderForUserRegistered;
 use OCP\EventDispatcher\Event;
 use OCP\IUser;
-use OCP\User\Events\PostLoginEvent;
+use OCP\User\Events\UserLoggedInEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -43,13 +43,13 @@ final class BackupCodesBlockerTest extends TestCase {
 	public function testPasswordLoginTriggersTheRule(): void {
 		$this->guard->expects($this->once())->method('enforce')->with($this->user);
 
-		$this->listener->handle(new PostLoginEvent($this->user, 'alice', 'secret', false));
+		$this->listener->handle(new UserLoggedInEvent($this->user, 'alice', 'secret', false));
 	}
 
 	public function testTokenLoginIsIgnored(): void {
 		$this->guard->expects($this->never())->method('enforce');
 
-		$this->listener->handle(new PostLoginEvent($this->user, 'alice', 'app-password', true));
+		$this->listener->handle(new UserLoggedInEvent($this->user, 'alice', 'app-password', true));
 	}
 
 	public function testUnrelatedEventIsIgnored(): void {
