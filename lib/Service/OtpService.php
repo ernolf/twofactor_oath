@@ -15,6 +15,7 @@ use OCA\TwoFactorOath\Constants;
 use OCA\TwoFactorOath\Db\IOtpSecretMapper;
 use OCA\TwoFactorOath\Db\OtpSecret;
 use OCP\AppFramework\Db\DoesNotExistException;
+use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IAppConfig;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -37,6 +38,7 @@ final class OtpService implements IOtpService {
 		private readonly IURLGenerator $urlGenerator,
 		private readonly ICrypto $crypto,
 		private readonly Ocra $ocra,
+		private readonly ITimeFactory $timeFactory,
 	) {
 	}
 
@@ -219,7 +221,7 @@ final class OtpService implements IOtpService {
 		$entity->setState($state);
 		$entity->setLocked($locked);
 		$entity->setSuite($suite);
-		$entity->setCreatedAt(time());
+		$entity->setCreatedAt($this->timeFactory->getTime());
 
 		return $this->mapper->insert($entity);
 	}
@@ -260,7 +262,7 @@ final class OtpService implements IOtpService {
 			$otp = HOTP::createFromSecret($secret);
 			$otp->setCounter($config->getCounter());
 		} else {
-			$otp = TOTP::createFromSecret($secret);
+			$otp = TOTP::createFromSecret($secret, $this->timeFactory);
 			$otp->setPeriod($config->getPeriod());
 			$otp->setEpoch($config->getEpoch());
 		}
@@ -364,7 +366,7 @@ final class OtpService implements IOtpService {
 		}
 
 		// Replay protection: reject a time slice that was already used.
-		$slice = intdiv(time(), $period);
+		$slice = intdiv($this->timeFactory->getTime(), $period);
 		if ($config->getLastUsed() !== null && $slice <= $config->getLastUsed()) {
 			return false;
 		}
