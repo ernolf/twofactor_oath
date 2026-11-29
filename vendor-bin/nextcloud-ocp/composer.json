@@ -1,5 +1,6 @@
 {
 	"require-dev": {
-		"nextcloud/ocp": "dev-stable32"
+		"nextcloud/ocp": "dev-stable32",
+		"paragonie/constant_time_encoding": "^2.0 || ^3.0"
 	}
 }
