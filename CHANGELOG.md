@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
+### Added
+
+- Support Nextcloud 36 on PHP 8.3 to 8.6 (#245)
+
+[0.7.0]: https://github.com/ernolf/twofactor_oath/releases/tag/v0.7.0
+
 ## [0.6.2] - 2026-11-30
 
 ### Added
