@@ -12,6 +12,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-11-30
+
+### Added
+
+- Declare the app-config keys in a config lexicon (#237)
+
+### Changed
+
+- Ship composer/autoload.php so the server loads the class map (#217)
+
+### Fixed
+
+- Answer a missing or invalid state with 400 (#231)
+- Draw the app icon without fill attributes (#241)
+
+[0.6.2]: https://github.com/ernolf/twofactor_oath/releases/tag/v0.6.2
+
 ## [0.6.1] - 2026-10-25
 
 ### Added
