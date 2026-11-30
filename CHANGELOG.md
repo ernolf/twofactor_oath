@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-30
+
+### Changed
+
+- Ship composer/autoload.php so the server loads the class map [stable0.5] (#218)
+
+### Fixed
+
+- Answer a missing or invalid state with 400 [stable0.5] (#232)
+
+[0.5.1]: https://github.com/ernolf/twofactor_oath/releases/tag/v0.5.1
+
 ## [0.5.0] - 2026-10-25
 
 ### Added
