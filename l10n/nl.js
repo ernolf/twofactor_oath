@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Authenticate with an OATH-compliant app or hardware token" : "Meld aan met een OATH-compatibele app of een hardwaretoken",
     "Two-factor OATH (advanced)" : "Tweefactorauthenticatie via OATH (uitgebreid)",
+    "Edit label" : "Label bewerken",
     "Apply" : "Pas toe",
     "Reset to default" : "Herstellen naar standaard",
     "Minimal" : "Minimaal",
