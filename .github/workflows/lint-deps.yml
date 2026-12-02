@@ -23,11 +23,14 @@
 # so the workflow updater goes on managing it.
 #
 # The job also runs every day: an advisory published tomorrow concerns the
-# release of today. The job summary and the log of a public repository are
-# public, so they name the package, the version, the lock file, the severity,
-# the fixed version and the advisory ids, never the advisory text; make
-# deps-audit shows that. A repository without appinfo/info.xml passes, so the
-# workflow can be installed anywhere without becoming a permanent red cross.
+# release of today. That run audits the default branch and every stable* branch
+# that carries .github/workflows/.ncmake-workflows.json, each as a job of its
+# own named after the branch. The job summary and the log of a public
+# repository are public, so they name the package, the version, the lock file,
+# the severity, the fixed version and the advisory ids, never the advisory
+# text; make deps-audit shows that. A repository without appinfo/info.xml
+# passes, so the workflow can be installed anywhere without becoming a permanent
+# red cross.
 
 name: Lint deps
 
@@ -49,13 +52,48 @@ env:
   NCMAKE_BOOTSTRAP: https://raw.githubusercontent.com/ernolf/ncmake/main/bootstrap/GNUmakefile
 
 jobs:
-  lint-deps:
-    name: lint-deps
+  branches:
+    # A schedule runs on the default branch only, while a maintenance line ships
+    # releases just as well; the daily run therefore lists the stable* lines
+    # whose workflows ncmake manages, the ones workflow-updater.yml refreshes.
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    outputs:
+      refs: ${{ steps.list.outputs.refs }}
+    steps:
+      - name: List the stable branches
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # The empty entry stands for the default branch the schedule runs on.
+          lines=""
+          for b in $(gh api --paginate "repos/$REPO/branches" --jq '.[].name | select(startswith("stable"))'); do
+            if gh api "repos/$REPO/contents/.github/workflows/.ncmake-workflows.json?ref=$b" --silent 2>/dev/null; then
+              lines=$(printf '%s\n%s' "$lines" "$b")
+            fi
+          done
+          refs=$(printf '%s\n' "$lines" | jq -Rsc '[""] + (split("\n") | map(select(length > 0)))')
+          echo "Branches to audit, the empty one being the default branch: $refs"
+          echo "refs=$refs" >> "$GITHUB_OUTPUT"
+
+  lint-deps:
+    needs: branches
+    # On push and pull request the branches job is skipped and the matrix holds
+    # the event's own ref only, so the check keeps the name lint-deps.
+    if: ${{ !cancelled() && needs.branches.result != 'failure' }}
+    name: ${{ matrix.ref == '' && 'lint-deps' || format('lint-deps ({0})', matrix.ref) }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: ${{ fromJSON(needs.branches.outputs.refs || '[""]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ matrix.ref }}
           persist-credentials: false
 
       - name: Check for a Nextcloud app
