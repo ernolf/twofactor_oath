@@ -21,6 +21,7 @@ OC.L10N.register(
     "Status" : "Status",
     "Type" : "Type",
     "All" : "Alle",
+    "Algorithm" : "Algoritme",
     "Digits" : "Cijfers",
     "Period" : "Duur",
     "Hide" : "Verbergen",
