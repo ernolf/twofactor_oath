@@ -24,6 +24,7 @@ OC.L10N.register(
     "Algorithm" : "Algoritme",
     "Digits" : "Cijfers",
     "Period" : "Duur",
+    "Counter" : "Teller",
     "Hide" : "Verbergen",
     "Show" : "Toon",
     "Cancel" : "Cancel",

@@ -17,6 +17,7 @@ OC.L10N.register(
     "Status" : "Estat",
     "Type" : "Tipus",
     "All" : "Totes",
+    "Algorithm" : "Algorisme",
     "Digits" : "Dígits",
     "Period" : "Període",
     "Hide" : "Amaga",
