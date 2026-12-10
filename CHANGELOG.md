@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-10
+
+### Fixed
+
+- Exclude vendor-bin/ from the string extraction (#250)
+
+[0.7.1]: https://github.com/ernolf/twofactor_oath/releases/tag/v0.7.1
+
 ## [0.7.0] - 2026-11-30
 
 ### Added
