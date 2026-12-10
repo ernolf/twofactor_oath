@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "400a2f068e3462c164e4a3dad96e622c",
+    "content-hash": "0ca73e39efa7f5070033b3a162df44f2",
     "packages": [
         {
             "name": "bamarni/composer-bin-plugin",
