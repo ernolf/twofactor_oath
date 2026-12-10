@@ -16,6 +16,7 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "Advanced settings" : "Avanserte innstillingar",
     "Authentication code" : "Autentifikasjons kode",
-    "Verify" : "Stadfest"
+    "Verify" : "Stadfest",
+    "Submit" : "Send inn"
 },
 "nplurals=2; plural=(n != 1);");
