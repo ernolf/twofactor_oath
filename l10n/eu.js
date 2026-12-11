@@ -18,6 +18,7 @@ OC.L10N.register(
     "Status" : "Egoera",
     "Type" : "Mota",
     "All" : "Denak",
+    "Algorithm" : "Algoritmoa",
     "Digits" : "Digituak",
     "Period" : "Aldia",
     "Hide" : "Ezkutatu",
