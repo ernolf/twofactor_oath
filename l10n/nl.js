@@ -12,6 +12,7 @@ OC.L10N.register(
     "Extreme" : "Extreem",
     "Pending" : "In behandeling",
     "Enabled" : "Ingeschakeld",
+    "Renew" : "Vernieuwen",
     "Disabled" : "Uitgeschakeld",
     "Error" : "Fout",
     "Excluded groups" : "Uitgesloten groepen",
