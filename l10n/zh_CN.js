@@ -9,6 +9,7 @@ OC.L10N.register(
     "Extreme" : "极端",
     "Pending" : "待执行",
     "Enabled" : "已启用",
+    "Renew" : "续期",
     "Disabled" : "已禁用",
     "Error" : "错误",
     "Excluded groups" : "排除群组",
