@@ -1,6 +1,7 @@
 OC.L10N.register(
     "twofactor_oath",
     {
+    "Edit label" : "Editatu etiketa",
     "Apply" : "Aplikatu",
     "Reset to default" : "Berezarri balio lehenetsira",
     "Minimal" : "Minimoa",
@@ -9,6 +10,7 @@ OC.L10N.register(
     "Extreme" : "Muturrekoa",
     "Pending" : "Zain",
     "Enabled" : "Gaituta",
+    "Renew" : "Berritu",
     "Disabled" : "Desgaituta",
     "Error" : "Errorea",
     "Excluded groups" : "Baztertu taldeak",
@@ -21,6 +23,7 @@ OC.L10N.register(
     "Algorithm" : "Algoritmoa",
     "Digits" : "Digituak",
     "Period" : "Aldia",
+    "Counter" : "Kontagailua",
     "Hide" : "Ezkutatu",
     "Show" : "Erakutsi",
     "Cancel" : "Cancel",
