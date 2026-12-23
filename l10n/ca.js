@@ -7,6 +7,7 @@ OC.L10N.register(
     "Minimal" : "Mínim",
     "Recommended" : "Recomanat",
     "High" : "Alt",
+    "Pending" : "Pendent",
     "Enabled" : "Habilitat",
     "Disabled" : "Inhabilitat",
     "Error" : "Error",
