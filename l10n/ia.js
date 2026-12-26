@@ -12,6 +12,7 @@ OC.L10N.register(
     "Cancel" : "Cancel",
     "Confirm" : "Confirmar",
     "Advanced settings" : "Configurationes avantiate",
-    "Authentication code" : "Codice de authentication"
+    "Authentication code" : "Codice de authentication",
+    "Submit" : "Submitte"
 },
 "nplurals=2; plural=(n != 1);");
