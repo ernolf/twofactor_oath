@@ -12,6 +12,7 @@ OC.L10N.register(
     "Status" : "สถานะ",
     "Type" : "ประเภท",
     "All" : "ทั้งหมด",
+    "Period" : "ช่วงเวลา",
     "Hide" : "ซ๋อน",
     "Cancel" : "Cancel",
     "Confirm" : "ยืนยัน",
