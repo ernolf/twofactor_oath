@@ -4,6 +4,7 @@ OC.L10N.register(
     "Apply" : "Qo'llash",
     "Pending" : "Kutilmoqda",
     "Enabled" : "Yoqilgan",
+    "Disabled" : "Disabled",
     "Error" : "Xatolik",
     "Sort by" : "Saralash turi",
     "User" : "Foydalanuvchi",

@@ -2,6 +2,7 @@ OC.L10N.register(
     "twofactor_oath",
     {
     "Pending" : "I ddod",
+    "Disabled" : "Disabled",
     "Error" : "Gwall",
     "Sort by" : "Trefnu yn ôl",
     "User" : "Defnyddwyr",
