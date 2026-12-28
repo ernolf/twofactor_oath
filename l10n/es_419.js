@@ -4,6 +4,7 @@ OC.L10N.register(
     "Apply" : "Aplicar",
     "Reset to default" : "Restablecer al predeterminado",
     "Pending" : "Pendiente",
+    "Disabled" : "Disabled",
     "Sort by" : "Ordenar por",
     "User" : "Ususario",
     "Type" : "Tipo",

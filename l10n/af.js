@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Reset to default" : "Herstel na verstek",
     "Pending" : "Hangend",
+    "Disabled" : "Disabled",
     "User" : "Gebruiker",
     "All" : "Alle",
     "Cancel" : "Cancel",

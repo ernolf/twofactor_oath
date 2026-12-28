@@ -4,6 +4,7 @@ OC.L10N.register(
     "Apply" : "Applicar",
     "Pending" : "Pendente",
     "Enabled" : "Activate",
+    "Disabled" : "Disabled",
     "Error" : "Error",
     "Sort by" : "Ordinar per",
     "User" : "User",

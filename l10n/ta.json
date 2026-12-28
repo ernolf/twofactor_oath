@@ -1,0 +1,11 @@
+{ "translations": {
+    "Pending" : "நிலுவையிலுள்ள",
+    "Disabled" : "Disabled",
+    "Error" : "வழு",
+    "User" : "User",
+    "Type" : "வகை",
+    "All" : "எல்லாம்",
+    "Hide" : "மறைக்க",
+    "Cancel" : "Cancel"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}
